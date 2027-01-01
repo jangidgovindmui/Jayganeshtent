@@ -548,7 +548,7 @@
 .site-root .detail .main-photo > :is(img,video) {
   top:56px;height:calc(100% - 56px);object-position:center;object-fit:contain;
 }
-.site-root .detail .main-photo:has(.carousel-bar) > img {height:calc(100% - 112px);top:56px}
+.site-root .modal .detail .detail-gallery .main-photo:has(.carousel-bar) > img {height:calc(100% - 112px);top:56px}
 .site-root .detail .main-photo .carousel-bar {bottom:5px}
 .site-root .detail .zoom-btn,.site-root .modal:has(.detail) .close {top:8px;width:40px;height:40px}
 .site-root .detail-gallery .thumbs img {object-fit:contain}
@@ -564,7 +564,7 @@
 @media(max-height:490px){
   .site-root .modal.gallery-dialog .round,.site-root .detail .zoom-btn,.site-root .modal:has(.detail) .close{width:34px;height:34px}
   .site-root .gallery-dialog .viewer-stage {margin-top:48px}
-  .site-root .detail .main-photo:has(.carousel-bar) > img{height:calc(100% - 100px);top:48px}
+  .site-root .modal .detail .detail-gallery .main-photo:has(.carousel-bar) > img{height:calc(100% - 100px);top:48px}
 }
 
 /* Team portraits and the contact directory */
@@ -706,7 +706,12 @@
 }
 @media(min-width:901px) {
   .page-home .hero .slide::after {box-shadow:inset 16vw 0 16vw -8vw #0a1c2e61}
-  .page-home .hero .slide:has(> img[src*="04-03"])::before {background-size:220% 100%}
+  .page-home .hero .slide:has(> img[src*="04-03"])::before {
+    background-size:220% 100%;
+    mask-image:linear-gradient(to bottom,#000 44%,transparent 67%,transparent 85%,#0009 100%);
+  }
+  .page-home .hero h1 span {max-width:9.5em}
+  .page-home .hero .hero-shade {background:linear-gradient(90deg,#051324e3 0%,#091a2cd9 22%,#091829b3 34%,#081a3020 48%,transparent 60%)}
 }
 @media(min-width:1081px) and (max-width:1179px) {
  .site-header .nav {font-size:13px;gap:10px}
@@ -737,3 +742,16 @@
   .site-root .page-home .hero .hero-wrap {padding-block:10px;gap:8px}
   .site-root .page-home .hero .hero-content h1 {margin-block:8px}
 }
+
+/* A full-screen slide must have a height independent of its hidden caption and thumbnail tray. */
+.site-root .modal .detail.zoom-view {
+  display:block;min-height:0;height:88dvh;height:min(88dvh,calc(100dvh - 32px));
+}
+.site-root .modal .detail.zoom-view .detail-gallery,
+.site-root .modal .detail.zoom-view .main-photo {
+  display:block;width:100%;height:100%;min-height:0;flex:none;aspect-ratio:auto;
+}
+.site-root .modal:has(.zoom-view) {max-width:96vw;max-height:96dvh;padding:0}
+.site-root .modal .detail .zoom-btn {left:12px;top:8px}
+.site-root .modal .detail.zoom-view .zoom-btn {z-index:2}
+.site-root .modal .detail .main-photo .carousel-bar {bottom:5px}
