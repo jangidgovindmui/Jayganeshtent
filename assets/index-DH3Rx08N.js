@@ -315,8 +315,11 @@ function StudioCredit({ url }) {
         _.createElement("strong", null, "Maruty Techs"));
     return _.createElement("div", { className: "studio-credit", lang: "en" },
         _.createElement("p", null, "Designed and Developed by"),
-        url ? _.createElement("a", { className: "studio-name", href: url, rel: "noreferrer", target: "_blank" }, identity)
+        _.createElement("div",{className:"studio-brand-row"},url ? _.createElement("a", { className: "studio-name", href: url, rel: "noreferrer", target: "_blank" }, identity)
             : _.createElement("div", { className: "studio-name" }, identity),
+            _.createElement("div",{className:"studio-business-social"},
+                _.createElement("a",{href:"https://www.instagram.com/marutytechs/",target:"_blank",rel:"noopener noreferrer","aria-label":"Maruty Techs on Instagram"},_.createElement(JGExperience.BrandIcon,{name:"instagram",size:18})),
+                _.createElement("a",{href:"https://wa.me/919460458664",target:"_blank",rel:"noopener noreferrer","aria-label":"Message Maruty Techs on WhatsApp"},_.createElement(JGExperience.BrandIcon,{name:"whatsapp",size:18})))),
         _.createElement("div", { className: "studio-developer" },
             _.createElement("span", null, "Developer"),
             " ",
