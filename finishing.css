@@ -643,3 +643,15 @@
  .site-root .jg-visit-compact .actions{margin:9px 0 2px}
  .site-root .jg-map-panel{gap:3px}
 }
+
+/* Mobile-only editable destination backdrop; desktop retains the event slideshow and solid title panel. */
+@media(min-width:901px){.site-root .page-home .hero .hero-ranthambore-background,.site-root .page-home .hero .hero-shade{display:none!important}}
+@media(max-width:900px){.site-root .page-home .hero .hero-ranthambore-background::before{background-image:var(--jg-mobile-fort,url("./images/ranthambore-fort.jpg"))}.site-root .page-home .hero .hero-ranthambore-background::after{background-image:var(--jg-mobile-tiger,url("./images/ranthambore-tiger.jpg"))}}
+.jg-role-no-photo{font-size:14px;color:#31536b;font-weight:600;margin:12px 0}
+.site-root .jg-website-review{margin-top:14px}
+.site-root .jg-review-form-details{border-top:1px solid #d3e0e8;padding:10px 0;color:#183c57}
+.site-root .jg-review-form-details summary{cursor:pointer;font-size:14px;font-weight:600;padding:7px 0}
+.site-root .jg-site-review-form{display:grid;gap:10px;max-width:520px;background:#f5f9fc;padding:14px;border-radius:10px;margin-top:8px}
+.site-root .jg-site-review-form label{display:grid;gap:5px;font-size:13px;font-weight:600}.site-root .jg-site-review-form input,.site-root .jg-site-review-form textarea{background:white;border:1px solid #c9d8e5;border-radius:8px;padding:10px;width:100%;font:inherit}
+.site-root .jg-rating-options{display:flex;gap:5px;border:0;padding:0}.site-root .jg-rating-options legend{font-size:13px;font-weight:600;margin-bottom:5px}.site-root .jg-rating-options button{font-size:27px;padding:3px;color:#b8c3cb;background:none;border:0}.site-root .jg-rating-options button.selected{color:#c4922d}
+.site-root .jg-site-review-list{display:grid;gap:10px;margin:12px 0}.site-root .jg-site-review-list h3{margin:0;font-size:18px}.site-root .jg-site-review{border:1px solid #dbe5eb;border-radius:9px;padding:12px;background:#fff}.site-root .jg-site-review>div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.site-root .jg-site-review p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}.site-root .jg-site-review-stars{color:#b9841e}.site-root .jg-owner-reply{font-size:13px;color:#50728b}
