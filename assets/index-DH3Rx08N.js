@@ -119,6 +119,7 @@ function familyJG(){
         phone&&h("a",{href:"tel:+"+cn(phone),onClick:()=>Gn("call")},h(st,{size:18}),h("span",{className:"family-number","data-local":cn(phone).slice(-10)},sn(phone))),
         phone&&cn(phone)===cn(O.wa)&&h("a",{...ext,href:"https://wa.me/"+cn(phone)},h(Jn,{name:"whatsapp",size:16}),h("span",null,"WhatsApp")),
         ((O[({babulal:"ownerInsta",amar:"amarInsta",dharm:"dharmInsta"})[key]]??(key==="amar"?"https://www.instagram.com/miina_amar_singh/":""))&&h("a",{...ext,href:O[({babulal:"ownerInsta",amar:"amarInsta",dharm:"dharmInsta"})[key]]??"https://www.instagram.com/miina_amar_singh/","aria-label":name+" · Instagram"},h(Jn,{name:"instagram",size:16}),h("span",null,(()=>{try{return "@"+new URL(O[({babulal:"ownerInsta",amar:"amarInsta",dharm:"dharmInsta"})[key]]??"https://www.instagram.com/miina_amar_singh/").pathname.split("/").filter(Boolean)[0]}catch{return "Instagram"}})()))))))),
+    O.team&&h("figure",{className:"jg-team-photo"},h("h3",null,D("Our Team","हमारी टीम")),h("img",{src:O.team,alt:D("Our Team","हमारी टीम"),loading:"lazy"})),
     h("div",{className:"contact-block"},h("h2",null,D("Get in touch","संपर्क करें")),h("p",null,O.approach[o]),
       h("div",{className:"contact-list"},
         h("button",{onClick:()=>_e(true)},h(Jn,{name:"whatsapp"}),"WhatsApp"),
