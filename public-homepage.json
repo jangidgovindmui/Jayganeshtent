@@ -1,8 +1,13 @@
 {
-  "revision": 2,
+  "revision": 3,
   "slides": [
     "./images/jg-04-03.webp",
     "./images/jg-10-01.webp",
-    "./images/jg-05-07.webp"
+    "./images/jg-05-07.webp",
+    "./images/jg-06-01.webp",
+    "./images/jg-01-01.webp",
+    "./images/jg-08-01.webp",
+    "./images/jg-09-01.webp",
+    "./images/jg-12-01.webp"
   ]
 }
