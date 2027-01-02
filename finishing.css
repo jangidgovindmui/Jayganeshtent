@@ -586,3 +586,22 @@
  .site-root .page-home .hero .hero-wrap{margin-top:var(--photo-height)}
  .site-root .page-home .hero .trinetra-main{top:calc(var(--photo-height) + 5px)}
 }
+
+/* Next cover waits below the active cover, then rises into the slideshow. */
+.site-root .page-home .hero .hero-depth .slide{isolation:isolate;transform:translateY(100%);transition:transform .68s cubic-bezier(.22,.78,.24,1),opacity .48s;opacity:0}
+.site-root .page-home .hero .hero-depth .slide.visible{transform:translateY(0);opacity:1;z-index:1}
+.site-root .page-home .hero .hero-depth .slide::before{content:""!important;display:block!important;position:absolute;inset:-14px;z-index:-1;background:var(--event-photo,none) center/cover no-repeat!important;filter:blur(18px) brightness(.62);transform:none!important;mask:none!important;pointer-events:none}
+.site-root .page-home .hero .hero-depth .slide::after{display:none!important}
+.site-root .page-home .hero .hero-next-depth{position:absolute;z-index:-2;inset:0 43% 0 0;overflow:hidden;background:#0b1c2b;pointer-events:none}
+.site-root .page-home .hero .hero-next-slide{position:absolute;inset:0;display:grid;place-items:center;isolation:isolate;opacity:0;transform:translateY(18%);transition:opacity .62s ease,transform .7s cubic-bezier(.22,.78,.24,1)}
+.site-root .page-home .hero .hero-next-slide.next-visible{opacity:1;transform:translateY(0)}
+.site-root .page-home .hero .hero-next-slide::before{content:"";position:absolute;inset:-12px;z-index:-1;background:var(--next-photo,none) center/cover no-repeat;filter:blur(20px) brightness(.58)}
+.site-root .page-home .hero .hero-next-slide img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.site-root .page-home .hero .hero-next-depth::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(145deg,#081a2bd9,#0b1e32bd 62%,#0a1a2de8)}
+@media(max-width:900px){
+ .site-root .page-home .hero{--photo-height:min(62.5vw,500px)}
+ .site-root .page-home .hero .hero-next-depth{inset:var(--photo-height) 0 0 0}
+ .site-root .page-home .hero .hero-wrap{margin-top:var(--photo-height)}
+ .site-root .page-home .hero .trinetra-main{top:calc(var(--photo-height) + 5px)}
+}
+@media(prefers-reduced-motion:reduce){.site-root .page-home .hero :is(.slide,.hero-next-slide){transition:none!important;transform:none!important}}
