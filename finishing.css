@@ -312,3 +312,24 @@
 @media(max-width:360px){
   .site-root .studio-credit{padding-bottom:48px}
 }
+
+
+/* Footer brand: use the space formerly occupied by the duplicate deity image. */
+.site-root footer .footer-row{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px 30px}
+.site-root footer .brand{min-width:0;width:fit-content;max-width:100%;gap:12px;align-items:center}
+.site-root footer .brand img{width:clamp(64px,6vw,90px);height:clamp(64px,6vw,90px);flex:none}
+.site-root footer .brand>span{min-width:0;font-size:clamp(38px,4.2vw,64px);gap:7px}
+.site-root footer .brand small{font-size:clamp(13px,1.25vw,18px);letter-spacing:.045em;white-space:normal;text-align:left;line-height:1.2}
+.site-root .jg-photo span{max-width:calc(100% - 12px);white-space:normal;text-align:center;line-height:1.2}
+@media(max-width:900px){
+  .site-root footer .footer-row{grid-template-columns:1fr;gap:18px}
+  .site-root footer .brand{justify-self:start}
+  .site-root footer .footer-social{grid-column:1;flex-direction:row;justify-content:flex-end;align-items:center;gap:12px 22px}
+}
+@media(max-width:640px){
+  .site-root footer .brand{gap:9px;justify-self:center}
+  .site-root footer .brand img{width:clamp(49px,15vw,78px);height:clamp(49px,15vw,78px)}
+  .site-root footer .brand>span{font-size:clamp(29px,8.6vw,47px);gap:6px}
+  .site-root footer .brand small{font-size:clamp(10px,3vw,15px);letter-spacing:.02em}
+  .site-root footer .footer-social{gap:16px}
+}
