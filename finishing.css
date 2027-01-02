@@ -655,3 +655,17 @@
 .site-root .jg-site-review-form label{display:grid;gap:5px;font-size:13px;font-weight:600}.site-root .jg-site-review-form input,.site-root .jg-site-review-form textarea{background:white;border:1px solid #c9d8e5;border-radius:8px;padding:10px;width:100%;font:inherit}
 .site-root .jg-rating-options{display:flex;gap:5px;border:0;padding:0}.site-root .jg-rating-options legend{font-size:13px;font-weight:600;margin-bottom:5px}.site-root .jg-rating-options button{font-size:27px;padding:3px;color:#b8c3cb;background:none;border:0}.site-root .jg-rating-options button.selected{color:#c4922d}
 .site-root .jg-site-review-list{display:grid;gap:10px;margin:12px 0}.site-root .jg-site-review-list h3{margin:0;font-size:18px}.site-root .jg-site-review{border:1px solid #dbe5eb;border-radius:9px;padding:12px;background:#fff}.site-root .jg-site-review>div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.site-root .jg-site-review p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}.site-root .jg-site-review-stars{color:#b9841e}.site-root .jg-owner-reply{font-size:13px;color:#50728b}
+
+/* Full-width desktop cover: the same complete event photograph fills the stage,
+   with a soft same-photo edge fill only when its native proportions differ. */
+@media(min-width:901px){
+ .site-root .page-home .hero{--photo-height:clamp(470px,57vw,760px);background:#0b1b2a}
+ .site-root .page-home .hero .hero-depth{inset:0!important;width:100%;height:100%;overflow:hidden}
+ .site-root .page-home .hero .hero-depth .slide{width:100%;height:100%}
+ .site-root .page-home .hero .hero-depth .slide::before{filter:blur(15px) brightness(.78);opacity:1}
+ .site-root .page-home .hero .hero-depth .slide>img,.site-root .page-home .hero .hero-depth .slide>video{height:100%;width:100%;max-width:100%;object-fit:contain;object-position:center center}
+ .site-root .page-home .hero .hero-ranthambore-background{display:none!important}
+ .site-root .page-home .hero .hero-shade{display:block!important;inset:0!important;background:linear-gradient(90deg,#06192bc4 0%,#07182ca8 19%,#07182c73 40%,#07182c12 70%,transparent 100%);pointer-events:none}
+ .site-root .page-home .hero .hero-wrap{padding-right:40%;padding-left:17.75%;min-height:var(--photo-height);height:auto}
+ .site-root .page-home .hero .hero-content{width:100%;max-width:none}
+}
