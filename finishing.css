@@ -621,3 +621,25 @@
  .site-root .page-home .hero .hero-wrap{margin-top:var(--photo-height);padding-top:34px}
  .site-root .page-home .hero .trinetra-main{top:calc(var(--photo-height) + 13px)}
 }
+
+/* Compact shop information, one direct phone link and map link above the map. */
+.site-root .jg-visit-compact{align-items:start;gap:clamp(14px,3.2vw,42px)}
+.site-root .jg-visit-compact .jg-visit-call-row{display:flex;align-items:center;gap:7px 10px;flex-wrap:wrap}
+.site-root .jg-visit-compact .jg-visit-call-row p{margin:0;flex:1 1 120px}
+.site-root .jg-visit-compact .jg-visit-call{display:inline-flex;align-items:center;justify-content:flex-end;gap:5px;white-space:nowrap;color:#153d5c;font-size:14px;font-weight:700;text-decoration:none;min-height:35px}
+.site-root .jg-visit-compact .jg-visit-call svg{flex:none}
+.site-root .jg-visit-compact .actions{margin-top:12px;margin-bottom:0}
+.site-root .jg-map-panel{min-width:0;display:flex;flex-direction:column;gap:7px}
+.site-root .jg-map-open{display:flex;justify-content:flex-start;align-items:center;gap:7px;width:fit-content;font-weight:600;padding:5px 0;margin:0}
+.site-root .jg-map-panel .jg-pin{margin:0}
+.site-root .footer-social .jg-footer-wa svg{color:#25d366}
+@media(max-width:600px){
+ .site-root .jg-visit-compact{gap:10px}
+ .site-root .jg-visit-compact .jg-visit-call-row{flex-wrap:nowrap;gap:6px}
+ .site-root .jg-visit-compact .jg-visit-call-row>svg{width:17px;flex:none}
+ .site-root .jg-visit-compact .jg-visit-call-row p{font-size:12px;line-height:1.28;min-width:0;flex:1 1 auto}
+ .site-root .jg-visit-compact .jg-visit-call{font-size:12px;gap:3px;min-height:32px}
+ .site-root .jg-visit-compact .jg-visit-call svg{width:15px}
+ .site-root .jg-visit-compact .actions{margin:9px 0 2px}
+ .site-root .jg-map-panel{gap:3px}
+}
