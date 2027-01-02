@@ -499,3 +499,11 @@
 .site-root .jg-radio-more summary{cursor:pointer;font-weight:700;color:#163f57;min-height:30px;line-height:30px}
 .site-root .jg-radio-more-content p{margin:6px 0;line-height:1.45}.site-root .jg-radio-more-content strong{display:block;margin-top:10px}
 @media(max-width:760px){.site-root .jg-radio-showcase{flex-direction:column;align-items:center;gap:11px}.site-root .jg-radio-showcase .jg-handheld-radio{width:min(56vw,200px);min-width:160px;height:230px;margin-top:40px;padding:10px 10px 40px}.site-root .jg-handheld-radio .jg-radio-intro{padding:8px 7px;min-height:80px}.site-root .jg-handheld-radio::after{height:27px;bottom:10px}.site-root .jg-radio-more{width:100%;flex:none;padding:8px 12px}}
+
+/* Developer social links: clearly separate from Jay Ganesh enquiry contacts. */
+.site-root .studio-developer{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.site-root .studio-developer .studio-instagram,.site-root .studio-developer .studio-whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:inherit;text-decoration:none;border-radius:7px;padding:3px 4px;min-height:30px}
+.site-root .studio-developer .studio-instagram:hover b,.site-root .studio-developer .studio-instagram:focus-visible b{text-decoration:underline;text-underline-offset:3px}
+.site-root .studio-developer .studio-whatsapp:hover,.site-root .studio-developer .studio-instagram:hover{background:#7ea9c512}
+.site-root .studio-developer .studio-instagram svg,.site-root .studio-developer .studio-whatsapp svg{flex:none;width:17px;height:17px}
+.site-root .studio-developer .studio-whatsapp{color:#168650}

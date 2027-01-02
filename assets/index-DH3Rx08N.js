@@ -327,7 +327,8 @@ function StudioCredit({ url }) {
         _.createElement("div", { className: "studio-developer" },
             _.createElement("span", null, "Developer"),
             " ",
-            _.createElement("b", null, "Govind Jangid")),
+            _.createElement("a", {className:"studio-instagram",href:"https://www.instagram.com/govind_jangid_mui/",target:"_blank",rel:"noopener noreferrer","aria-label":"Govind Jangid on Instagram"},_.createElement("b",null,"Govind Jangid"),_.createElement(JGExperience.BrandIcon,{name:"instagram",size:16})),
+            _.createElement("a",{className:"studio-whatsapp",href:"https://wa.me/919257942317",target:"_blank",rel:"noopener noreferrer","aria-label":"Message developer Govind Jangid on WhatsApp"},_.createElement(JGExperience.BrandIcon,{name:"whatsapp",size:17}))),
         _.createElement("div", { className: "studio-care" }, "Made with Love and Care"));
 }
 // Google renders a business information card for place queries. A coordinate-only
