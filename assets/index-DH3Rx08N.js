@@ -83,10 +83,20 @@ function howWeWorkJG(brief=false){
     [D("Radio coordination","रेडियो समन्वय"),D("Walkie-talkies keep our teams in direct contact throughout the event.","वॉकी-टॉकी से हमारी सभी टीमें पूरे आयोजन के दौरान सीधे संपर्क में रहती हैं।")],
     [D("Live supervision & wrap-up","निगरानी और समापन"),D("We monitor progress in real time, coordinate any adjustments and manage the final wrap-up.","हम हर पल काम की निगरानी करते हैं, ज़रूरी बदलाव संभालते हैं और आयोजन का समापन व्यवस्थित करते हैं।")]
   ];
-  if(brief)return h("section",{className:"section wrap jg-process-preview"},
-    h("div",{className:"jg-process-preview-inner"},
-      h("div",null,h("h2",null,D("How We Work","हम कैसे काम करते हैं")),h("p",null,D("Planned together. Connected on-site. Supervised in real time with walkie-talkie coordination.","एक साथ योजना, स्थल पर रेडियो संपर्क और हर पल निगरानी।"))),
-      h("a",{className:"btn",href:"#how-we-work"},D("See our process","हमारी प्रक्रिया देखें"),h(me,{size:18}))));
+  const radioIcon=()=>h("svg",{viewBox:"0 0 32 32",width:36,height:36,fill:"none",stroke:"currentColor",strokeWidth:1.7,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":true},h("path",{d:"M11 11V3m-3 8V6m3 0h8m-6 1h6"}),h("rect",{x:7,y:11,width:18,height:18,rx:3}),h("rect",{x:11,y:15,width:10,height:5,rx:1}),h("path",{d:"M12 23h8m-8 3h8M25 14c2 1 3 3 3 5m-1-9c3 2 5 5 5 9"}));
+  if(brief){
+    const coordination=[
+      [D("Event lead","आयोजन प्रमुख"),D("Shares priorities and instructions with teams on site.","स्थल पर काम की प्राथमिकताएँ और निर्देश टीमों तक पहुँचाता है।")],
+      [D("Setup & service teams","सेटअप और सेवा टीमें"),D("Stay connected by walkie-talkie as each part of the event is prepared.","आयोजन की तैयारी के दौरान वॉकी-टॉकी से लगातार संपर्क में रहती हैं।")],
+      [D("Real-time coordination","तुरंत समन्वय"),D("Share status updates and coordinate changes without leaving their assigned area.","अपने निर्धारित क्षेत्र से काम की स्थिति और ज़रूरी बदलाव की जानकारी देती हैं।")]
+    ];
+    return h("section",{className:"section wrap jg-process-preview","aria-labelledby":"jg-work-home-title"},
+      h("div",{className:"jg-process-preview-inner jg-process-expanded"},
+        h("div",{className:"jg-process-preview-head"},h("div",null,h("span",{className:"overline"},D("Behind the scenes","आयोजन के पीछे की तैयारी")),h("h2",{id:"jg-work-home-title"},D("How We Work","हम कैसे काम करते हैं")),h("p",null,D("Planned together. Connected on-site. Supervised in real time.","एक साथ योजना, स्थल पर संपर्क और हर पल निगरानी।")))),
+        h("div",{className:"jg-home-radio"},h("div",{className:"jg-radio-intro"},h("span",{className:"jg-radio-icon jg-radio-main-icon"},radioIcon()),h("div",null,h("h3",null,D("Walkie-talkie coordination","वॉकी-टॉकी से टीम समन्वय")),h("p",null,D("Our on-ground teams stay in direct communication throughout your event.","हमारी स्थल पर मौजूद टीमें पूरे आयोजन के दौरान सीधे संपर्क में रहती हैं।")))),
+            h("div",{className:"jg-radio-flow"},coordination.map(([title,desc],index)=>h("article",{className:"jg-radio-card",key:index},h("div",{className:"jg-radio-card-top"},h("span",{className:"jg-radio-icon"},radioIcon()),h("span",{className:"jg-radio-step","aria-hidden":true},String(index+1).padStart(2,"0"))),h("h4",null,title),h("p",null,desc))))),
+        h("div",{className:"jg-process-preview-foot"},h("p",null,D("From the initial plan to the final wrap-up, explore the complete process.","पहली योजना से समापन तक की पूरी प्रक्रिया जानें।")),h("a",{className:"btn",href:"#how-we-work"},D("See our full process","पूरी प्रक्रिया देखें"),h(me,{size:18})))));
+  }
   return h("section",{className:"section wrap jg-process"},
     h("header",{className:"jg-process-head"},h("h1",null,D("How We Work","हम कैसे काम करते हैं")),h("p",null,D("From the first plan to the final wrap-up, our teams work together to keep your celebration on track.","पहली योजना से लेकर आयोजन के समापन तक, हमारी टीमें मिलकर हर तैयारी को व्यवस्थित रखती हैं।"))),
     h("div",{className:"jg-process-steps"},steps.map(([title,desc],index)=>h("article",{key:index,className:"jg-process-step"+(index===2?" jg-process-radio":"")},h("div",{className:"jg-process-step-index","aria-hidden":true},String(index+1).padStart(2,"0")),h("div",null,h("h2",null,title),h("p",null,desc))))),
