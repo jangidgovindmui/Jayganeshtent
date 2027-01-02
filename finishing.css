@@ -231,7 +231,7 @@
 
 /* Compact developer signature: the original Maruty brand palette and mark. */
 .site-root .studio-credit{
-  min-height:0;padding:24px 16px 32px;gap:6px;
+  min-height:0;padding:14px 16px 17px;gap:4px;
   background:radial-gradient(ellipse 60% 125% at 50% 0%,#fffdf6 0%,transparent 75%),#fdf8ec;
   border-top:1px solid #e7dfd0;color:#07234a;
 }
@@ -242,46 +242,31 @@
   min-height:0;gap:12px;color:#07234a;
 }
 .site-root .studio-name img{
-  width:76px;height:76px;object-fit:contain;border-radius:0;
+  width:60px;height:60px;object-fit:contain;border-radius:0;
   mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 68% 68% at center,#000 72%,transparent 100%);
 }
 .site-root .studio-name strong{
-  color:#07234a;font:700 clamp(24px,2.7vw,34px)/1.1 var(--font);letter-spacing:-.035em;
+  color:#07234a;font:700 clamp(22px,2.5vw,29px)/1.1 var(--font);letter-spacing:-.035em;
 }
-.site-root .studio-developer{font:500 15px/1.4 var(--font);color:#4b5e70}
+.site-root .studio-developer{font:500 14px/1.4 var(--font);color:#4b5e70}
 .site-root .studio-developer b{color:#07234a}
 .site-root .studio-care{
-  margin-top:3px;color:#087e83;font:500 14px/1.4 var(--font);
+  margin-top:2px;color:#087e83;font:500 13px/1.4 var(--font);
 }
 
-/* The mobile menu expands inside the header's layout, on the right only.
-   No full-width sheet, fixed overlay, scrim, or body-scroll lock. */
+/* A small right-aligned dropdown sits below the unchanged header.
+   It has no scrim, no full-width sheet, and does not shift the page. */
 @media(max-width:1080px){
-  .site-root > .site-header:has(.nav.open){
-    background-size:100% 80px;
-    background-repeat:no-repeat;
-    background-color:#fff;
-  }
-  .site-root .site-header .header-inner:has(.nav.open){
-    display:grid;grid-template-columns:minmax(0,1fr) auto;
-    grid-template-rows:80px auto;height:auto;gap:0;
-    align-items:center;padding-bottom:8px;
-  }
-  .site-root .site-header .header-inner:has(.nav.open)>.brand{
-    grid-column:1;grid-row:1;justify-self:start;min-width:0;
-  }
-  .site-root .site-header .header-inner:has(.nav.open)>.header-controls{
-    grid-column:2;grid-row:1;justify-self:end;
-  }
   .site-root .site-header .nav.open{
-    grid-column:1/-1;grid-row:2;justify-self:end;align-self:start;
-    position:static;inset:auto;display:grid;gap:0;
-    width:min(100%,248px,72vw);max-width:100%;max-height:min(440px,calc(100dvh - 100px));
-    padding:4px 12px 12px;margin:0 0 0 auto;
+    position:absolute;top:calc(100% + 6px);right:clamp(12px,4vw,24px);left:auto;bottom:auto;
+    display:grid;gap:0;z-index:25;
+    width:min(248px,72vw);max-width:calc(100% - 24px);
+    max-height:min(420px,calc(100dvh - 150px));
+    padding:4px 12px 12px;margin:0;
     overflow:auto;overscroll-behavior:contain;
     border:1px solid #c4dff0;border-radius:16px;
     background:linear-gradient(150deg,#ffffff,#e9f5ff);
-    box-shadow:0 8px 24px -14px #164b7455;
+    box-shadow:0 15px 30px -12px #164b7470;
   }
   .site-root .site-header .nav.open a{white-space:normal}
   .site-root .site-header .nav.open > a,
@@ -302,16 +287,28 @@
   }
 }
 @media(max-width:760px){
-  .site-root > .site-header:has(.nav.open){background-size:100% 72px}
-  .site-root .site-header .header-inner:has(.nav.open){grid-template-rows:72px auto}
-  .site-root .studio-credit{padding:20px 14px 76px;gap:5px}
+  .site-root .studio-credit{padding:14px 14px 38px;gap:4px}
   .site-root .studio-name{gap:8px}
-  .site-root .studio-name img{width:62px;height:62px}
-  .site-root .studio-name strong{font-size:25px}
+  .site-root .studio-name img{width:48px;height:48px}
+  .site-root .studio-name strong{font-size:22px}
   .site-root .studio-credit p{font-size:11px;letter-spacing:.1em}
   .site-root .studio-developer{font-size:14px}
   .site-root .studio-care{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
   .site-root .site-header .nav.open{animation:none}
+}
+
+/* Slightly smaller Jay Ganesh footer wordmark, preserving the deity image on the right. */
+.site-root footer .brand>span{font-size:clamp(30px,2.7vw,44px)}
+.site-root footer .brand small{font-size:clamp(10px,.85vw,14px)}
+@media(max-width:640px){
+  .site-root footer>.wrap{padding-block:24px}
+  .site-root footer .brand img{width:36px;height:40px}
+  .site-root footer .brand>span{font-size:clamp(20px,5.7vw,26px)}
+  .site-root footer .brand small{font-size:clamp(8.5px,2.15vw,10px)}
+  .site-root footer .footer-row{gap:10px 8px}
+}
+@media(max-width:360px){
+  .site-root .studio-credit{padding-bottom:48px}
 }
