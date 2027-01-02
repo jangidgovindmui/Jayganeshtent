@@ -547,14 +547,14 @@
 
 /* Compact album covers on phones with their original photo proportions intact. */
 @media(max-width:600px){
- .site-root .page-work .portfolio-grid.work{display:block;columns:2;column-gap:9px}
- .site-root .page-work .portfolio-grid.work > a{width:100%;margin:0 0 9px;break-inside:avoid}
+ .site-root .page-work .portfolio-grid.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:start}
+ .site-root .page-work .portfolio-grid.work > a{width:100%;min-width:0;margin:0}
  .site-root .main .work-section .card-layer{border-radius:11px}
  .site-root .page-work .portfolio-grid.work .card-title{padding:8px;min-height:39px;gap:4px;flex-wrap:wrap}
  .site-root .page-work .portfolio-grid.work .card-title h3{font-size:13px;line-height:1.22}
  .site-root .page-work .portfolio-grid.work .photo-total{font-size:11px;gap:3px}
  .site-root .page-work .portfolio-grid.work .photo-total svg{width:12px;height:12px}
- .site-root .page-home .work-section .portfolio-grid.work{display:grid;columns:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+ .site-root .page-home .work-section .portfolio-grid.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
  .site-root .page-home .work-section .portfolio-grid.work > a{margin:0;min-width:0;width:100%}
  .site-root .page-home .work-section .card-title{padding:6px;min-height:35px;gap:3px;flex-wrap:wrap}
  .site-root .page-home .work-section .card-title h3{font-size:12px;line-height:1.2}
@@ -686,3 +686,33 @@
 .site-root .main :is(.work-card:hover .card-layer,.frame:hover){box-shadow:0 4px 14px #172c4514}
 .site-root .main .work-card .card-open{background:none;border:0;color:inherit;box-shadow:none}
 .site-root .main .work-card:hover .card-open{background:none;color:inherit}
+
+
+/* Cross-browser layout safety: all gallery/service cards remain in normal
+   document flow, including late-loading photos and portrait media. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.site-root .main :is(.portfolio-grid,.photo-grid){
+  min-width:0;max-width:100%;
+  grid-auto-rows:auto;
+  align-items:start;
+}
+.site-root .main :is(.portfolio-grid > a,.photo-grid > button.frame){
+  min-width:0;max-width:100%;height:auto;
+  position:relative;float:none;margin:0;
+}
+.site-root .main :is(.work-card .card-layer,.photo-grid .frame){
+  min-width:0;max-width:100%;height:auto;min-height:0;
+  grid-template-rows:auto auto;
+}
+.site-root .main :is(.card-layer,.photo-grid .frame) > :is(img,video){
+  display:block;position:static;max-width:100%;height:auto;min-height:0;
+  object-fit:contain;object-position:center;
+}
+.site-root .main :is(.card-title,.frame-caption,.card-title h3){
+  min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;
+}
+.site-root .main .portfolio-grid + *, .site-root .main .photo-grid + *{clear:both}
+@media(max-width:350px){
+  .site-root .page-home .work-section .portfolio-grid.work{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .site-root .main .card-layer .video-mark,.site-root .main .photo-grid .frame .play-marker{margin-right:5px;padding-inline:5px;font-size:10px}
+}

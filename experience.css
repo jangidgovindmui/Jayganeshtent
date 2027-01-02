@@ -111,14 +111,15 @@
   color: white;
 }
 .gallery-brief .photo-grid:has(> :nth-child(5)) {
-  grid-template-rows: repeat(2, clamp(144px, 14vw, 208px));
+  grid-template-rows: none;
+  grid-auto-rows: auto;
 }
 .gallery-brief .photo-grid:has(> :nth-child(5)) .frame {
   aspect-ratio: auto;
 }
 .gallery-brief .photo-grid:has(> :nth-child(5)) .frame:first-child {
   grid-column: span 2;
-  grid-row: span 2;
+  grid-row: auto;
 }
 @media (hover: hover) {
   .frame-caption {
@@ -249,13 +250,13 @@
   }
   .gallery-brief .photo-grid:has(> :nth-child(5)) .frame,
   .frame {
-    aspect-ratio: 0.92;
+    aspect-ratio: auto;
     border-radius: 12px;
   }
   .gallery-brief .photo-grid:has(> :nth-child(5)) .frame:first-child {
     grid-column: 1/-1;
     grid-row: auto;
-    aspect-ratio: 1.85;
+    aspect-ratio: auto;
   }
   .gallery-brief .frame-caption {
     font-size: var(--label);
@@ -475,7 +476,7 @@
 }
 .site-root .main :is(.work-card .card-layer,.photo-grid .frame) {
   display:grid;position:relative;width:100%;height:auto;aspect-ratio:auto;
-  grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;
+  grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;
   align-items:center;padding:0;background:#fffefa;overflow:hidden;border-radius:16px;
   box-shadow:0 0 0 1px #122f4812,0 6px 20px -9px #142b3f27;
 }
@@ -505,31 +506,38 @@
 }
 .site-root .main :is(.card-layer,.frame):has(> :is(.video-mark,.play-marker)) :is(.card-title,.frame-caption) {padding-right:8px}
 .site-root .main .portfolio-grid,.site-root .main .photo-gallery .photo-grid {
-  display:block;columns:4;column-gap:24px;
+  /* Use real grid rows, never fragmented multicolumn layout. WebKit can
+     report the wrong multicolumn height when intrinsic images load. */
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:24px;
+  align-items:start;
+  min-width:0;
+  width:100%;
+  grid-auto-flow:row;
 }
-.site-root .main .portfolio-grid.work {columns:3}
+.site-root .main .portfolio-grid.work{grid-template-columns:repeat(3,minmax(0,1fr))}
 .site-root .main :is(.portfolio-grid > a,.photo-grid > button.frame) {
-  width:100%; display:inline-grid;vertical-align:top;margin:0 0 24px;
-  break-inside:avoid;page-break-inside:avoid;
+  display:block;width:100%;min-width:0;max-width:100%;margin:0;
+  align-self:start;
 }
+.site-root .main .photo-grid > button.frame{display:grid}
 @media(min-width:901px) {
   .site-root .page-home .portfolio-grid,.site-root .page-home .photo-grid {
-    display:flex;align-items:flex-start;gap:16px;
+    gap:16px;
   }
-  .site-root .page-home :is(.portfolio-grid > a,.photo-grid > button.frame) {
-    flex:var(--ar,1) 1 0;min-width:0;margin:0;
-  }
+  .site-root .page-home .work-section .portfolio-grid.work{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .site-root .page-home .gallery-brief .photo-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto}
 }
 @media(max-width:1120px) {
-  .site-root .main .portfolio-grid,.site-root .main .photo-gallery .photo-grid{columns:3;column-gap:16px}
+  .site-root .main .portfolio-grid,.site-root .main .photo-gallery .photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   .site-root .main :is(.card-title,.frame-caption){padding:12px;min-height:56px}
 }
 @media(max-width:900px) {
-  .site-root .main .portfolio-grid,.site-root .main .photo-gallery .photo-grid{columns:2;column-gap:16px}
-  .site-root .main :is(.portfolio-grid > a,.photo-grid > button.frame) {margin-bottom:16px}
+  .site-root .main .portfolio-grid,.site-root .main .portfolio-grid.work,.site-root .main .photo-gallery .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 }
 @media(max-width:600px){
-  .site-root .main .portfolio-grid,.site-root .main .photo-gallery .photo-grid{column-gap:12px}
+  .site-root .main .portfolio-grid,.site-root .main .photo-gallery .photo-grid{gap:12px}
   .site-root .main :is(.card-title,.frame-caption){padding:12px 10px;min-height:48px;font-size:13px}
   .site-root .main .card-title h3{font-size:14px}
   .site-root .main .work-card .card-open{height:20px;width:20px}
@@ -540,7 +548,6 @@
   }
   .site-root .main .card-layer:has(.video-mark) .card-open {display:none}
   .site-root .main .card-layer:has(.video-mark) .card-title {flex-wrap:wrap}
-  .site-root .page-work .portfolio-grid.work {columns:1}
   .site-root .page-work .card-title h3 {font-size:18px}
   .site-root .page-work .card-title {padding:16px}
 }
