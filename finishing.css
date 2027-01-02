@@ -507,3 +507,18 @@
 .site-root .studio-developer .studio-whatsapp:hover,.site-root .studio-developer .studio-instagram:hover{background:#7ea9c512}
 .site-root .studio-developer .studio-instagram svg,.site-root .studio-developer .studio-whatsapp svg{flex:none;width:17px;height:17px}
 .site-root .studio-developer .studio-whatsapp{color:#168650}
+
+/* Compact photo-and-copy layout instead of a tall simulated device. */
+.site-root .jg-photo-work-section{padding-block:0 22px}
+.site-root .jg-photo-work-section .jg-photo-work{display:grid;grid-template-columns:clamp(104px,15vw,155px) minmax(0,1fr);align-items:center;gap:clamp(14px,2.9vw,32px);padding:clamp(16px,2.6vw,26px);max-width:920px;margin-inline:auto}
+.site-root .jg-process-device-photo{margin:0;min-width:0;text-align:center}
+.site-root .jg-process-device-photo img{display:block;width:100%;height:clamp(124px,15vw,180px);object-fit:contain;mix-blend-mode:multiply;background:#fff;border-radius:7px}
+.site-root .jg-process-device-photo figcaption{font-size:9px;line-height:1.22;color:#52677c;margin-top:5px;overflow-wrap:anywhere}
+.site-root .jg-process-device-photo figcaption a{color:inherit;text-decoration:underline}
+.site-root .jg-process-photo-copy{min-width:0}
+.site-root .jg-process-photo-copy h2{margin:0 0 5px;font-size:clamp(22px,3vw,33px);line-height:1.08}
+.site-root .jg-process-photo-copy .jg-photo-tagline{font-size:clamp(13px,1.6vw,16px);line-height:1.35;margin:0 0 6px}
+.site-root .jg-photo-lead{display:block;margin:0 0 5px;font-size:14px;color:#163f57}
+.site-root .jg-photo-more{margin:0 0 4px}.site-root .jg-photo-more summary{cursor:pointer;font-size:13px;font-weight:700;color:#174761;padding:5px 0}.site-root .jg-photo-more p{font-size:13px;line-height:1.4;margin:4px 0 7px}
+.site-root .jg-photo-process-link{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:#174761;text-decoration:underline;text-underline-offset:3px;line-height:1.25;padding-block:5px}.site-root .jg-photo-process-link svg{flex:none}
+@media(max-width:760px){.site-root .jg-photo-work-section{padding-bottom:16px}.site-root .jg-photo-work-section .jg-photo-work{grid-template-columns:minmax(72px,29%) minmax(0,1fr);gap:10px;padding:12px;border-radius:15px}.site-root .jg-process-device-photo img{height:122px}.site-root .jg-process-device-photo figcaption{font-size:8px}.site-root .jg-process-photo-copy h2{font-size:21px;margin-bottom:5px}.site-root .jg-process-photo-copy .jg-photo-tagline{font-size:12px;line-height:1.3}.site-root .jg-photo-lead{font-size:13px;margin-bottom:2px}.site-root .jg-photo-more summary,.site-root .jg-photo-process-link{font-size:12px;padding-block:4px}.site-root .studio-credit{padding-bottom:20px;gap:3px}}
