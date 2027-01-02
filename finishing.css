@@ -228,3 +228,90 @@
   .site-root .studio-developer{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.site-root .section-motion{opacity:1;translate:none}}
+
+/* Compact developer signature: the original Maruty brand palette and mark. */
+.site-root .studio-credit{
+  min-height:0;padding:24px 16px 32px;gap:6px;
+  background:radial-gradient(ellipse 60% 125% at 50% 0%,#fffdf6 0%,transparent 75%),#fdf8ec;
+  border-top:1px solid #e7dfd0;color:#07234a;
+}
+.site-root .studio-credit p{
+  color:#4b5e70;font:600 12px/1.4 var(--font);letter-spacing:.11em;
+}
+.site-root .studio-name{
+  min-height:0;gap:12px;color:#07234a;
+}
+.site-root .studio-name img{
+  width:76px;height:76px;object-fit:contain;border-radius:0;
+  mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 68% 68% at center,#000 72%,transparent 100%);
+}
+.site-root .studio-name strong{
+  color:#07234a;font:700 clamp(24px,2.7vw,34px)/1.1 var(--font);letter-spacing:-.035em;
+}
+.site-root .studio-developer{font:500 15px/1.4 var(--font);color:#4b5e70}
+.site-root .studio-developer b{color:#07234a}
+.site-root .studio-care{
+  margin-top:3px;color:#087e83;font:500 14px/1.4 var(--font);
+}
+
+/* The mobile menu expands inside the header's layout, on the right only.
+   No full-width sheet, fixed overlay, scrim, or body-scroll lock. */
+@media(max-width:1080px){
+  .site-root > .site-header:has(.nav.open){
+    background-size:100% 80px;
+    background-repeat:no-repeat;
+    background-color:#fff;
+  }
+  .site-root .site-header .header-inner:has(.nav.open){
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:80px auto;height:auto;gap:0;
+    align-items:center;padding-bottom:8px;
+  }
+  .site-root .site-header .header-inner:has(.nav.open)>.brand{
+    grid-column:1;grid-row:1;justify-self:start;min-width:0;
+  }
+  .site-root .site-header .header-inner:has(.nav.open)>.header-controls{
+    grid-column:2;grid-row:1;justify-self:end;
+  }
+  .site-root .site-header .nav.open{
+    grid-column:1/-1;grid-row:2;justify-self:end;align-self:start;
+    position:static;inset:auto;display:grid;gap:0;
+    width:min(100%,248px,72vw);max-width:100%;max-height:min(440px,calc(100dvh - 100px));
+    padding:4px 12px 12px;margin:0 0 0 auto;
+    overflow:auto;overscroll-behavior:contain;
+    border:1px solid #c4dff0;border-radius:16px;
+    background:linear-gradient(150deg,#ffffff,#e9f5ff);
+    box-shadow:0 8px 24px -14px #164b7455;
+  }
+  .site-root .site-header .nav.open a{white-space:normal}
+  .site-root .site-header .nav.open > a,
+  .site-root .site-header .nav.open .service-nav > a{
+    display:flex;align-items:center;min-height:44px;padding:8px 4px;
+    font-size:15px;line-height:1.3;margin:0;
+  }
+  .site-root .site-header .nav.open .service-nav{
+    display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:0;
+  }
+  .site-root .site-header .nav.open .service-nav>button{width:44px;min-height:44px}
+  .site-root .site-header .nav.open .group-menu{
+    position:static;inset:auto;grid-column:1/-1;width:100%;min-width:0;
+    margin:0 0 4px;padding:4px;box-shadow:none;
+  }
+  .site-root .site-header .nav.open .btn.plan-mobile{
+    min-height:44px;margin-top:8px;font-size:14px;white-space:normal;
+  }
+}
+@media(max-width:760px){
+  .site-root > .site-header:has(.nav.open){background-size:100% 72px}
+  .site-root .site-header .header-inner:has(.nav.open){grid-template-rows:72px auto}
+  .site-root .studio-credit{padding:20px 14px 76px;gap:5px}
+  .site-root .studio-name{gap:8px}
+  .site-root .studio-name img{width:62px;height:62px}
+  .site-root .studio-name strong{font-size:25px}
+  .site-root .studio-credit p{font-size:11px;letter-spacing:.1em}
+  .site-root .studio-developer{font-size:14px}
+  .site-root .studio-care{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-root .site-header .nav.open{animation:none}
+}

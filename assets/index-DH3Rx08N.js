@@ -287,7 +287,7 @@ function Trinetra({ footer = false, lang }) {
 }
 function StudioCredit({ url }) {
     const identity = _.createElement(_.Fragment, null,
-        _.createElement("img", { src: "./images/maruty-techs.png", loading: "lazy", width: "76", height: "76", alt: "" }),
+        _.createElement("img", { src: "./images/official-maruty-mark.png", loading: "lazy", width: "76", height: "76", alt: "" }),
         _.createElement("strong", null, "Maruty Techs"));
     return _.createElement("div", { className: "studio-credit", lang: "en" },
         _.createElement("p", null, "Designed and Developed by"),
