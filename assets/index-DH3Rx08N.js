@@ -93,8 +93,12 @@ function howWeWorkJG(brief=false){
     return h("section",{className:"section wrap jg-process-preview","aria-labelledby":"jg-work-home-title"},
       h("div",{className:"jg-process-preview-inner jg-process-expanded"},
         h("div",{className:"jg-process-preview-head"},h("div",null,h("span",{className:"overline"},D("Behind the scenes","आयोजन के पीछे की तैयारी")),h("h2",{id:"jg-work-home-title"},D("How We Work","हम कैसे काम करते हैं")),h("p",null,D("Planned together. Connected on-site. Supervised in real time.","एक साथ योजना, स्थल पर संपर्क और हर पल निगरानी।")))),
-        h("div",{className:"jg-home-radio"},h("div",{className:"jg-radio-intro"},h("span",{className:"jg-radio-icon jg-radio-main-icon"},radioIcon()),h("div",null,h("h3",null,D("Walkie-talkie coordination","वॉकी-टॉकी से टीम समन्वय")),h("p",null,D("Our on-ground teams stay in direct communication throughout your event.","हमारी स्थल पर मौजूद टीमें पूरे आयोजन के दौरान सीधे संपर्क में रहती हैं।")))),
-            h("div",{className:"jg-radio-flow"},coordination.map(([title,desc],index)=>h("article",{className:"jg-radio-card",key:index},h("div",{className:"jg-radio-card-top"},h("span",{className:"jg-radio-icon"},radioIcon()),h("span",{className:"jg-radio-step","aria-hidden":true},String(index+1).padStart(2,"0"))),h("h4",null,title),h("p",null,desc))))),
+        h("div",{className:"jg-radio-showcase"},
+          h("div",{className:"jg-home-radio jg-handheld-radio"},
+            h("div",{className:"jg-radio-intro"},h("span",{className:"jg-radio-icon jg-radio-main-icon"},radioIcon()),h("h3",null,D("Walkie-talkie","वॉकी-टॉकी"))),
+            h("div",{className:"jg-radio-flow"},h("article",{className:"jg-radio-card"},h("span",{className:"jg-radio-icon"},radioIcon()),h("h4",null,D("Event Leads","आयोजन प्रमुख")))),
+            h("div",{className:"jg-radio-keypad","aria-hidden":true},h("i"),h("i"),h("i"))),
+          h("details",{className:"jg-radio-more"},h("summary",null,D("Show more","और देखें")),h("div",{className:"jg-radio-more-content"},h("p",null,D("Our on-ground teams stay in direct communication throughout your event.","हमारी स्थल पर मौजूद टीमें पूरे आयोजन के दौरान सीधे संपर्क में रहती हैं।")),h("strong",null,D("Event Leads","आयोजन प्रमुख")),h("p",null,coordination[0][1])))),
         h("div",{className:"jg-process-preview-foot"},h("p",null,D("From the initial plan to the final wrap-up, explore the complete process.","पहली योजना से समापन तक की पूरी प्रक्रिया जानें।")),h("a",{className:"btn",href:"#how-we-work"},D("See our full process","पूरी प्रक्रिया देखें"),h(me,{size:18})))));
   }
   return h("section",{className:"section wrap jg-process"},

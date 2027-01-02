@@ -479,3 +479,23 @@
 .site-root .jg-radio-card p{grid-column:2;grid-row:2;font-size:12px;line-height:1.3;margin:0}
 .site-root .jg-home-radio::after{bottom:10px;height:18px;width:54%;border-radius:6px;background-size:6px 6px}
 }
+
+/* A compact portrait handset with one Event Leads display; details remain accessible. */
+.site-root .jg-radio-showcase{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,54px);flex-wrap:wrap}
+.site-root .jg-radio-showcase .jg-handheld-radio{flex:none;width:clamp(180px,58vw,220px);max-width:100%;box-sizing:border-box;height:246px;margin:43px 8px 0;padding:12px 12px 48px;border-radius:25px;display:flex;flex-direction:column;gap:7px;justify-content:flex-start;align-items:stretch}
+.site-root .jg-handheld-radio::before{right:19px;top:-41px;width:17px;height:51px}
+.site-root .jg-handheld-radio .jg-radio-intro::before{top:-12px;left:22px;width:32px;height:15px}
+.site-root .jg-handheld-radio .jg-radio-intro::after{top:35%;left:-7px;width:7px;height:48px}
+.site-root .jg-handheld-radio .jg-radio-intro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:0;padding:10px 7px;min-height:88px;border-radius:10px;text-align:center}
+.site-root .jg-handheld-radio .jg-radio-intro h3{margin:0;font-size:clamp(15px,4vw,17px);line-height:1.2}
+.site-root .jg-handheld-radio .jg-radio-main-icon{width:38px;height:38px;border:0;background:transparent;box-shadow:none}.site-root .jg-handheld-radio .jg-radio-main-icon svg{width:34px;height:34px}
+.site-root .jg-handheld-radio .jg-radio-flow{display:block;padding:0;background:transparent;border:0;box-shadow:none}
+.site-root .jg-handheld-radio .jg-radio-card{display:flex;align-items:center;gap:8px;padding:8px;min-height:44px;border-radius:9px}
+.site-root .jg-handheld-radio .jg-radio-card .jg-radio-icon{width:29px;height:29px;border-radius:7px}.site-root .jg-handheld-radio .jg-radio-card .jg-radio-icon svg{width:21px;height:21px}
+.site-root .jg-handheld-radio .jg-radio-card h4{font-size:13px;margin:0;color:#fff;line-height:1.25}
+.site-root .jg-handheld-radio .jg-radio-keypad{display:flex;justify-content:center;gap:8px;padding-top:2px}.site-root .jg-handheld-radio .jg-radio-keypad i{width:22px;height:10px;border-radius:5px;background:linear-gradient(#465c6c,#172a38);box-shadow:inset 0 1px #ffffff27,0 1px 2px #0008}
+.site-root .jg-handheld-radio::after{width:65%;height:31px;bottom:12px;background-size:7px 7px}
+.site-root .jg-radio-more{flex:0 1 410px;max-width:100%;border:1px solid #d4e4ed;border-radius:13px;background:#fff;padding:12px 16px;color:var(--ink);font-size:14px;line-height:1.5}
+.site-root .jg-radio-more summary{cursor:pointer;font-weight:700;color:#163f57;min-height:30px;line-height:30px}
+.site-root .jg-radio-more-content p{margin:6px 0;line-height:1.45}.site-root .jg-radio-more-content strong{display:block;margin-top:10px}
+@media(max-width:760px){.site-root .jg-radio-showcase{flex-direction:column;align-items:center;gap:11px}.site-root .jg-radio-showcase .jg-handheld-radio{width:min(56vw,200px);min-width:160px;height:230px;margin-top:40px;padding:10px 10px 40px}.site-root .jg-handheld-radio .jg-radio-intro{padding:8px 7px;min-height:80px}.site-root .jg-handheld-radio::after{height:27px;bottom:10px}.site-root .jg-radio-more{width:100%;flex:none;padding:8px 12px}}
