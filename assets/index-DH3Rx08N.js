@@ -314,25 +314,18 @@ function StudioCredit({ url }) {
     const gmailIcon=()=>h("svg",{width:18,height:18,viewBox:"0 0 24 20",fill:"none","aria-hidden":true},h("path",{d:"M3 17V4",stroke:"#4285f4",strokeWidth:4,strokeLinecap:"round"}),h("path",{d:"M21 17V4",stroke:"#34a853",strokeWidth:4,strokeLinecap:"round"}),h("path",{d:"M3 3.5L12 10 21 3.5",stroke:"#ea4335",strokeWidth:4,strokeLinecap:"round",strokeLinejoin:"round"}),h("path",{d:"M21 3.5v2.2",stroke:"#fbbc04",strokeWidth:4,strokeLinecap:"round"}));
     const mail=(address,label)=>h("a",{className:"studio-mail",href:"mailto:"+address,title:label,"aria-label":label},gmailIcon());
     const social=(href,name,label,size=18)=>h("a",{...external,href,title:label,"aria-label":label},h(JGExperience.BrandIcon,{name,size}));
-    return h("div",{className:"studio-credit",lang:"en"},
-      h("p",null,"Designed and Developed by"),
-      h("div",{className:"studio-brand-row"},
-        h("div",{className:"studio-groups"},
-          h("a",{...external,className:"studio-logo-link",href:"https://www.facebook.com/share/1G2szE7nBG/",title:"Maruty Groups on Facebook","aria-label":"Open Maruty Groups on Facebook"},
-            h("img",{src:"./images/official-maruty-mark.png",loading:"lazy",width:"76",height:"76",alt:"Maruty Groups"})),
-          h("div",{className:"studio-group-contact"},h("span",null,"Maruty Groups"),mail("marutygroups@gmail.com","Email Maruty Groups"))),
-        h("div",{className:"studio-company"},
-          url?h("a",{...external,className:"studio-name",href:url},h("strong",null,"Maruty Techs")):h("div",{className:"studio-name"},h("strong",null,"Maruty Techs")),
-          h("div",{className:"studio-business-social"},
-            social("https://www.instagram.com/marutytechs/","instagram","Maruty Techs on Instagram"),
-            social("https://wa.me/919460458664","whatsapp","Message Maruty Techs on WhatsApp"),
-            mail("marutytechs@gmail.com","Email Maruty Techs")))),
-      h("div",{className:"studio-developer"},
-        h("span",null,"Developer"),
-        h("a",{...external,className:"studio-instagram",href:"https://www.instagram.com/govind_jangid_mui/",title:"Govind Jangid on Instagram","aria-label":"Govind Jangid on Instagram"},h("b",null,"Govind Jangid"),h(JGExperience.BrandIcon,{name:"instagram",size:16})),
-        social("https://www.facebook.com/share/1Fid8hB9F4/","facebook","Govind Jangid on Facebook",17),
-        h("a",{...external,className:"studio-whatsapp",href:"https://wa.me/919257942317",title:"Message developer Govind Jangid on WhatsApp","aria-label":"Message developer Govind Jangid on WhatsApp"},h(JGExperience.BrandIcon,{name:"whatsapp",size:17})),
-        mail("jangidgovind595@gmail.com","Email developer Govind Jangid")));
+    const row=(label,...links)=>h("div",{className:"studio-contact-row"},h("span",null,label),h("div",{className:"studio-contact-icons"},...links));
+    return h("div",{className:"studio-credit studio-compact",lang:"en"},
+      h("div",{className:"studio-mini-brand"},
+        h("a",{...external,className:"studio-logo-link",href:"https://www.facebook.com/share/1G2szE7nBG/",title:"Maruty Groups on Facebook","aria-label":"Open Maruty Groups on Facebook"},h("img",{src:"./images/official-maruty-mark.png",loading:"lazy",width:"76",height:"76",alt:"Maruty Groups"})),
+        h("div",{className:"studio-mini-text"},h("p",null,"Designed & Developed by"),
+          url?h("a",{...external,className:"studio-name",href:url},h("strong",null,"Maruty Techs")):h("strong",null,"Maruty Techs"))),
+      h("details",{className:"studio-contact-details"},
+        h("summary",{className:"studio-developer"},h("span",null,"Developer ·"),h("b",null,"Govind Jangid"),h("span",{className:"studio-contact-chevron","aria-hidden":true},"⌄")),
+        h("div",{className:"studio-contact-list"},
+          row("Maruty Groups",social("https://www.facebook.com/share/1G2szE7nBG/","facebook","Maruty Groups on Facebook"),mail("marutygroups@gmail.com","Email Maruty Groups")),
+          row("Maruty Techs",social("https://www.instagram.com/marutytechs/","instagram","Maruty Techs on Instagram"),social("https://wa.me/919460458664","whatsapp","Message Maruty Techs on WhatsApp"),mail("marutytechs@gmail.com","Email Maruty Techs")),
+          row("Govind Jangid",social("https://www.instagram.com/govind_jangid_mui/","instagram","Govind Jangid on Instagram"),social("https://www.facebook.com/share/1Fid8hB9F4/","facebook","Govind Jangid on Facebook"),social("https://wa.me/919257942317","whatsapp","Message developer Govind Jangid on WhatsApp"),mail("jangidgovind595@gmail.com","Email developer Govind Jangid")))));
 }
 // Google renders a business information card for place queries. A coordinate-only
 // satellite viewport keeps the map clear. The marker stays fixed only until the
