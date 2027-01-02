@@ -717,21 +717,36 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .site-root .main .card-layer .video-mark,.site-root .main .photo-grid .frame .play-marker{margin-right:5px;padding-inline:5px;font-size:10px}
 }
 
-/* Subtle event-inspired light theme: soft blue circular borders with champagne
-   illumination, matching the header. Decorative backgrounds never affect layout. */
-.site-root .main,
-.site-root .main .alt-bg,
-.site-root footer {
-  background-color:#fffaf1;
-  background-image:
-    radial-gradient(circle at 0 0, #d5ebfb 0 9%, #e9f5fd 9.2% 12%, transparent 12.2%),
-    radial-gradient(circle at 100% 100%, #dceefa 0 8%, #f1f8fc 8.2% 11%, transparent 11.2%),
-    radial-gradient(ellipse at 78% 22%, #fce8bb80, transparent 47%),
-    linear-gradient(120deg,#fffdf8,#f9f5ed 52%,#f3f8fc);
-  background-size:clamp(520px,100vw,1500px) 760px,clamp(520px,100vw,1500px) 760px,100% 760px,100% 100%;
-  background-repeat:repeat-y,repeat-y,repeat-y,no-repeat;
-  background-position:left top,right top,center top,center top;
+/* Public background wallpaper: theme selection never changes photo or layout.
+   A strong veil on custom images preserves text readability over dark photos. */
+.site-root[data-wallpaper], .jg-wallpaper-swatch[data-wallpaper] {
+  --jg-wallpaper-surface:linear-gradient(135deg,#f5f7fa 0%,#e9eef2 46%,#fafbfc 100%);
 }
+[data-wallpaper="ivory"] {--jg-wallpaper-surface:linear-gradient(125deg,#fffaf0,#f3e6d1 48%,#fffdfa)!important}
+[data-wallpaper="sky"] {--jg-wallpaper-surface:radial-gradient(ellipse at 0 0,#cce7f8,transparent 63%),linear-gradient(130deg,#f9fcff,#e1eef8 65%,#f3f8fc)!important}
+[data-wallpaper="lavender"] {--jg-wallpaper-surface:radial-gradient(ellipse at 100% 0,#e5d9f2,transparent 62%),linear-gradient(130deg,#f7f6fc,#ecedf7 64%,#f8f6fb)!important}
+.site-root[data-wallpaper="custom"], .jg-wallpaper-swatch[data-wallpaper="custom"] {
+  --jg-wallpaper-surface:linear-gradient(0deg,rgba(248,250,252,.9),rgba(248,250,252,.9)),var(--jg-wallpaper,none);
+}
+.site-root[data-wallpaper] :is(.main,.main .alt-bg,footer) {
+  background-color:#f4f7f9;
+  background-image:var(--jg-wallpaper-surface);
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  background-position:center top;
+}
+.site-root[data-wallpaper="custom"] :is(.main,.main .alt-bg,footer) {
+  background-repeat:no-repeat,repeat-y;
+  background-size:100% 100%,100% auto;
+}
+.site-root[data-wallpaper] .main .legacy-panel {background-color:transparent}
+.jg-wallpaper-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0 14px}
+.jg-wallpaper-swatch{display:grid;gap:7px;padding:8px;color:#17334a;background:#fff;border:1px solid #cfdae3;border-radius:9px;text-align:left;cursor:pointer;min-width:0}
+.jg-wallpaper-swatch[aria-pressed="true"]{border-color:#246ca0;outline:2px solid #246ca0;outline-offset:1px}
+.jg-wallpaper-swatch>span:first-child{height:62px;border-radius:6px;background-image:var(--jg-wallpaper-surface);background-size:cover;border:1px solid #d9e2eb;display:block;min-width:0}
+.jg-wallpaper-swatch>span:last-child{font-weight:650;font-size:13px}
+.jg-wallpaper-note{font-size:13px;color:#36536b;margin:6px 0;line-height:1.5}
+@media(max-width:460px){.jg-wallpaper-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .site-root .main :is(.services-section,.photo-gallery,.work-section) {background-color:transparent}
 .site-root :is(.page-services,.page-gallery,.page-home .services-section) .portfolio-grid.services .card-layer,
 .site-root .page-gallery .photo-grid .frame {background:#fffcf5;box-shadow:0 0 0 1px #c49c5a32}
@@ -744,4 +759,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .site-root .jg-family .jg-team-photo img {
   display:block;width:100%;height:auto;max-height:540px;object-fit:contain;border-radius:12px;
   background:#f8f3e9;
+}
+
+/* Keep the management director's photo as supplied, without decorative outlines. */
+.site-root .main .legacy-panel .jg-babulal :is(.jg-photo,.jg-photo img) {
+  outline:none;
+  border:0;
+  box-shadow:none;
 }
